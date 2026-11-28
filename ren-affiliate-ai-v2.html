@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#e53935">
+<title>REN Affiliate AI 2.0</title>
+<style>
+:root{--red:#e53935;--red2:#c62828;--ink:#15151a;--mut:#6b6e7a;--bg:#f4f4f7;--card:#fff;--line:#e6e7ed;--soft:#fdecec;--ok:#16865b}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}a{color:inherit;text-decoration:none}
+.side{position:fixed;inset:0 auto 0 0;width:236px;background:#101014;color:#fff;padding:20px 14px;display:flex;flex-direction:column;gap:18px}
+.brand{display:flex;align-items:center;gap:11px}.brand small{display:block;color:#9a9dab;font-size:11px}
+.logo{width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,var(--red),#ff7a6e);display:grid;place-items:center;font-weight:900;color:#fff;flex:none}
+.nav a{display:flex;align-items:center;gap:10px;padding:11px 12px;border-radius:11px;color:#c9cbd6;font-weight:650;margin-bottom:3px}
+.nav a.on{background:var(--red);color:#fff}.nav a:hover:not(.on){background:#1e1e26}
+.sfoot{margin-top:auto;font-size:11px;color:#9a9dab;border-top:1px solid #26262e;padding-top:12px}
+.main{margin-left:236px;padding:24px;max-width:1180px}
+.mtop{display:none}.bnav{display:none}
+.page{display:none}.page.on{display:block}
+h2.pt{margin:0 0 16px;font-size:22px;letter-spacing:-.4px}
+.hero{background:linear-gradient(120deg,#15151a,#33333f);color:#fff;border-radius:20px;padding:24px;margin-bottom:16px;border-bottom:4px solid var(--red)}
+.hero small{color:#ff9a93;font-weight:800;letter-spacing:1.5px}.hero h2{margin:6px 0;font-size:clamp(22px,4vw,32px);line-height:1.15}.hero p{margin:0;color:#d5d5df;max-width:560px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}.stat b{display:block;font-size:26px;color:var(--red)}.stat span{font-size:12px;color:var(--mut)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px;align-items:start}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin-bottom:16px;box-shadow:0 4px 18px #1c20300a}
+.grid2 .card{margin-bottom:0}.card h3{margin:0 0 4px;font-size:16px}.sub{color:var(--mut);font-size:12px;margin:0 0 14px}
+.fld{margin-bottom:12px}.fld label{display:block;font-size:12px;font-weight:750;margin-bottom:5px}
+.fld input,.fld select,.fld textarea,.out{width:100%;border:1px solid var(--line);border-radius:11px;padding:11px 12px;background:#fff;outline:none}
+.fld input:focus,.fld select:focus,.fld textarea:focus,.out:focus{border-color:var(--red);box-shadow:0 0 0 3px #e5393522}
+.fld textarea{min-height:70px;resize:vertical}.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.btn{border:0;border-radius:11px;padding:11px 15px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;gap:6px;text-align:center}
+.pri{background:var(--red);color:#fff}.pri:hover{background:var(--red2)}.dk{background:#15151a;color:#fff}.sec{background:#f0f1f5;color:#333541}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}.acts .btn{flex:1 1 auto}
+.ic{border:0;background:var(--soft);color:var(--red2);border-radius:9px;padding:6px 10px;font-weight:800}
+.tabs{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:14px}
+.tab{border:1px solid var(--line);background:#fff;border-radius:30px;padding:8px 12px;font-size:13px;font-weight:700;color:#555}.tab.on{background:var(--red);border-color:var(--red);color:#fff}
+.out{min-height:300px;resize:vertical;font-size:14px;line-height:1.55}
+.item{border:1px solid var(--line);border-radius:14px;padding:12px;margin-top:10px}.ih{display:flex;justify-content:space-between;gap:8px;align-items:center}
+.meta{margin:6px 0}.tag{display:inline-block;background:#f0f1f5;border-radius:20px;padding:2px 9px;font-size:11px;color:#555;margin:2px 3px 2px 0}.tag.r{background:var(--soft);color:var(--red2)}
+.item .acts .btn{padding:7px 11px;font-size:12px;flex:0 0 auto}
+.empty{color:var(--mut);font-size:13px;padding:14px;text-align:center;border:1px dashed var(--line);border-radius:12px}
+.bar{display:flex;align-items:center;gap:8px;margin:7px 0;font-size:12px}.bar i{display:block;height:10px;border-radius:6px;background:var(--red);min-width:4px}.bar span:first-child{width:112px;flex:none}
+.act{padding:8px 0;border-bottom:1px solid var(--line);font-size:13px}.act small{display:block;color:var(--mut)}
+.notice{background:#fff7e6;border:1px solid #f1deb0;color:#6f5217;border-radius:12px;padding:10px 12px;font-size:12px;margin-top:10px}
+.al h4{margin:12px 0 4px;font-size:13px}.al ul{margin:0;padding-left:18px;font-size:13px}.pro h4{color:var(--ok)}.con h4{color:var(--red2)}
+.calc{background:var(--soft);border-radius:12px;padding:12px;font-size:14px;margin-top:6px}.calc b{color:var(--red2)}
+details summary{cursor:pointer;font-size:13px}details pre{white-space:pre-wrap;font:13px/1.5 inherit;background:#fafafc;border-radius:10px;padding:10px;margin:8px 0 0}
+.toast{position:fixed;left:50%;bottom:calc(86px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:#15151a;color:#fff;padding:10px 16px;border-radius:30px;font-size:13px;z-index:50;opacity:0;pointer-events:none;transition:.2s;max-width:90vw;text-align:center}.toast.show{opacity:1}
+@media(min-width:861px){.toast{bottom:24px}}
+@media(max-width:860px){
+.side{display:none}.main{margin:0;padding:14px 14px 90px}
+.mtop{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.bnav{display:flex;position:fixed;left:0;right:0;bottom:0;background:#101014;padding:6px 4px calc(6px + env(safe-area-inset-bottom,0px));z-index:40}
+.bnav a{flex:1;text-align:center;color:#a8abb8;font-size:10px;font-weight:700;padding:5px 0;border-radius:10px}.bnav a span{display:block;font-size:19px;line-height:1.2}.bnav a.on{color:#fff;background:var(--red)}
+.stats{grid-template-columns:1fr 1fr}.grid2{grid-template-columns:1fr}.grid2 .card{margin-bottom:16px}.grid2{gap:0}
+}
+@media(max-width:420px){.two{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<aside class="side">
+  <div class="brand"><div class="logo">R</div><div><b>REN Affiliate AI</b><small>v2.0 · Beta</small></div></div>
+  <nav class="nav" id="nav"></nav>
+  <div class="sfoot">Belum terhubung ke API resmi Shopee. Semua data berasal dari input manual dan disimpan di browser ini.</div>
+</aside>
+<div class="main">
+<header class="mtop"><div class="brand"><div class="logo">R</div><div><b>REN Affiliate AI</b><small style="color:var(--mut)">v2.0 · Beta</small></div></div><a class="ic" href="#setelan">⚙ Setelan</a></header>
+
+<section class="page" id="p-dash">
+  <div class="hero"><small>DASHBOARD</small><h2>Siap promosi hari ini?</h2><p>Kelola produk, riset manual, dan konten TikTok &amp; Instagram dalam satu tempat.</p></div>
+  <div class="stats" id="stats"></div>
+  <div class="grid2"><div class="card"><h3>Konten per jenis</h3><p class="sub">Dari konten yang kamu simpan.</p><div id="bars"></div></div><div class="card"><h3>Aktivitas terbaru</h3><p class="sub">Produk, analisis, dan konten.</p><div id="act"></div></div></div>
+  <div class="card" style="margin-top:16px"><h3>Produk favorit</h3><div id="favs"></div></div>
+  <div class="card"><h3>Mulai cepat</h3><div class="acts"><a class="btn pri" href="#riset">+ Riset produk baru</a><a class="btn dk" href="#gen">✨ Buat konten</a><a class="btn sec" href="#produk">📦 Kelola produk</a></div>
+  <div class="notice">Aplikasi ini tidak terhubung ke Shopee. Harga, rating, penjualan, dan komisi hanya angka yang kamu isi sendiri. Cek ulang di aplikasi Shopee.</div></div>
+</section>
+
+<section class="page" id="p-riset">
+  <h2 class="pt">🔎 Riset Produk</h2>
+  <div class="card"><h3>Cari berdasarkan kategori</h3><p class="sub">Mencari di produk tersimpan dan riwayat analisis. Tombol Shopee membuka pencarian di tab baru.</p>
+    <div class="two"><div class="fld"><label>Kategori</label><select id="s-cat"></select></div><div class="fld"><label>Kata kunci</label><input id="s-q" placeholder="Contoh: stand hp"></div></div>
+    <div class="acts"><button class="btn pri" id="s-go">Cari di data saya</button><a class="btn sec" id="s-shopee" target="_blank" rel="noopener" href="https://shopee.co.id">Cari di Shopee ↗</a></div><div id="s-res"></div></div>
+  <div class="grid2">
+    <div class="card"><h3 id="f-title">Data produk</h3><p class="sub">Isi manual dari halaman produk Shopee. Jangan isi data yang tidak kamu ketahui. Jangan masukkan password atau OTP.</p>
+      <div class="fld"><label>Nama produk *</label><input id="f-name" placeholder="Contoh: Stand HP lipat aluminium"></div>
+      <div class="two"><div class="fld"><label>Kategori</label><select id="f-cat"></select></div><div class="fld"><label>Harga (Rp)</label><input id="f-price" inputmode="numeric" placeholder="45000"></div></div>
+      <div class="two"><div class="fld"><label>Rating (0–5)</label><input id="f-rating" inputmode="decimal" placeholder="Kosongkan jika tidak tahu"></div><div class="fld"><label>Jumlah terjual</label><input id="f-sold" inputmode="numeric" placeholder="Kosongkan jika tidak tahu"></div></div>
+      <div class="fld"><label>Keunggulan (pisahkan dengan koma)</label><textarea id="f-pros" placeholder="bisa dilipat, ringan, tinggi bisa diatur"></textarea></div>
+      <div class="fld"><label>Kekurangan / risiko (pisahkan dengan koma)</label><textarea id="f-cons" placeholder="Contoh: bahan terasa tipis, tidak ada garansi"></textarea></div>
+      <div class="fld"><label>Target pembeli</label><input id="f-target" placeholder="pelajar, pekerja, pengguna HP"></div>
+      <div class="two"><div class="fld"><label>Jenis komisi</label><select id="f-ctype"><option value="pct">Persen (%)</option><option value="rp">Nominal (Rp)</option></select></div><div class="fld"><label>Nilai komisi</label><input id="f-cval" inputmode="decimal" placeholder="Contoh: 5 atau 2500"></div></div>
+      <div class="fld"><label>Link produk / affiliate</label><input id="f-link" type="url" placeholder="https://..."></div>
+      <div class="acts"><button class="btn pri" id="b-an">Analisis</button><button class="btn dk" id="b-save">Simpan produk</button><button class="btn sec" id="b-reset">Reset</button></div></div>
+    <div class="card"><h3>Hasil analisis</h3><p class="sub">Hanya berdasarkan data yang kamu isi.</p><div id="ares" class="empty">Isi data produk lalu tekan Analisis.</div>
+      <h3 style="margin-top:18px">Kalkulator estimasi komisi</h3><div class="fld" style="margin-top:8px"><label>Target penjualan per bulan (pcs)</label><input id="f-qty" inputmode="numeric" value="10"></div><div class="calc" id="calc"></div></div>
+  </div>
+</section>
+
+<section class="page" id="p-gen">
+  <h2 class="pt">✨ AI Content Generator</h2>
+  <div class="grid2">
+    <div class="card"><h3>Pengaturan konten</h3><p class="sub">Pilih produk tersimpan. Belum ada? Simpan dulu dari menu Riset.</p>
+      <div class="fld"><label>Produk</label><select id="g-prod"></select></div>
+      <div class="tabs" id="g-tabs"></div>
+      <div class="two"><div class="fld" id="g-durw" hidden><label>Durasi video</label><select id="g-dur"><option value="15">15 detik</option><option value="30" selected>30 detik</option><option value="60">60 detik</option></select></div>
+      <div class="fld"><label>Gaya bahasa promosi</label><select id="g-tone"><option value="santai">Santai &amp; natural</option><option value="informatif">Informatif</option><option value="ceria">Ceria</option><option value="soft">Soft selling</option><option value="tegas">Singkat &amp; tegas</option></select></div></div>
+      <div class="acts"><button class="btn pri" id="g-ai">Buat dengan AI</button><button class="btn sec" id="g-go">Buat dari template</button></div>
+      <div class="notice">“Buat dengan AI” memanggil backend milikmu (butuh server.js berjalan, lihat README). “Buat dari template” bekerja offline tanpa AI. Edit hasil agar sesuai fakta produk, jangan mengklaim hal yang belum terbukti.</div></div>
+    <div class="card"><h3>Hasil <span class="tag r" id="g-lab">BELUM ADA</span></h3><p class="sub">Teks bisa diedit langsung sebelum disalin atau disimpan.</p>
+      <textarea class="out" id="out" placeholder="Hasil konten muncul di sini."></textarea>
+      <div class="acts"><button class="btn sec" id="g-copy">Salin</button><button class="btn sec" id="g-dl">Unduh .txt</button><button class="btn dk" id="g-save">Simpan ke Konten</button></div></div>
+  </div>
+</section>
+
+<section class="page" id="p-produk">
+  <h2 class="pt">📦 Manajemen Produk</h2>
+  <div class="card"><h3>Produk tersimpan</h3>
+    <div class="two" style="margin-top:10px"><div class="fld"><input id="pl-q" placeholder="Cari nama produk"></div><div class="fld"><select id="pl-cat"></select></div></div>
+    <label style="font-size:13px"><input type="checkbox" id="pl-fav"> Hanya favorit ★</label><div id="pl"></div></div>
+  <div class="card"><div class="ih"><h3>Riwayat produk dianalisis</h3><button class="ic" id="h-clear">Hapus semua</button></div><div id="hl"></div></div>
+</section>
+
+<section class="page" id="p-konten">
+  <h2 class="pt">📝 Konten</h2>
+  <div class="card"><div class="tabs"><button class="tab vt on" data-v="saved">Tersimpan</button><button class="tab vt" data-v="hist">Riwayat dibuat</button></div>
+  <div class="two"><div class="fld"><select id="cl-t"></select></div><div class="fld"><input id="cl-q" placeholder="Cari isi / nama produk"></div></div>
+  <div class="acts" id="gh-bar" hidden><button class="btn sec" id="gh-clear">Hapus semua riwayat</button></div><div id="cl"></div></div>
+</section>
+
+<section class="page" id="p-setelan">
+  <h2 class="pt">⚙ Setelan</h2>
+  <div class="card"><h3>Koneksi backend AI</h3><p class="sub">API key hanya ada di server (file .env), tidak pernah di aplikasi ini. Buka aplikasi lewat alamat server.js dan endpoint terisi otomatis.</p>
+    <div class="fld"><label>URL endpoint (kosongkan jika dibuka dari server.js)</label><input id="c-ep" type="url" placeholder="https://server-kamu.com/api/generate"></div>
+    <div class="fld"><label>Kode akses (opsional, sama dengan APP_TOKEN di server)</label><input id="c-tk" type="password" autocomplete="off"></div>
+    <div class="acts"><button class="btn pri" id="c-save">Simpan setelan</button><button class="btn dk" id="c-test">Tes koneksi</button></div><div class="notice" id="c-st">Status: belum dites.</div></div>
+  <div class="card"><h3>Data &amp; cadangan</h3><p class="sub">Data tersimpan di browser perangkat ini. Cadangkan secara berkala.</p>
+    <div class="acts"><button class="btn dk" id="d-exp">Ekspor JSON</button><button class="btn sec" id="d-imp">Impor JSON (menimpa)</button><button class="btn sec" id="d-clr">Hapus semua data</button></div><input type="file" id="d-file" accept="application/json,.json" hidden></div>
+</section>
+</div>
+<nav class="bnav" id="bnav"></nav>
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const rp=n=>'Rp'+Math.round(n).toLocaleString('id-ID');
+const int=v=>{const s=String(v).replace(/\D/g,'');return s?parseInt(s,10):null};
+const dec=v=>{const n=parseFloat(String(v).replace(',','.'));return isFinite(n)&&n>=0?n:null};
+const list=s=>String(s||'').split(/[,;\n]+/).map(x=>x.trim()).filter(Boolean);
+const fd=t=>new Date(t).toLocaleString('id-ID',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
+const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const CATS=['Produk campuran','Gadget & aksesoris','Fashion','Rumah tangga','Kecantikan & perawatan','Olahraga & hobi','Makanan & minuman','Ibu & bayi','Otomotif','Lainnya'];
+const TYPES=['Caption TikTok','Caption Instagram','Hashtag','Hook Video','Script 15 detik','Script 30 detik','Script 60 detik'];
+const NAV=[['dash','📊','Dashboard'],['riset','🔎','Riset'],['gen','✨','Konten AI'],['produk','📦','Produk'],['konten','📝','Konten'],['setelan','⚙️','Setelan']];
+let S={products:store.get('ren2_products',[]),history:store.get('ren2_history',[]),contents:store.get('ren2_contents',[]),gh:store.get('ren2_gh',[]),cfg:store.get('ren2_cfg',{})};
+function save(){store.set('ren2_products',S.products);store.set('ren2_history',S.history);store.set('ren2_contents',S.contents);store.set('ren2_gh',S.gh);store.set('ren2_cfg',S.cfg)}
+// migrasi data v1.0
+if(!store.get('ren2_migrated',false)){const old=store.get('renProducts',[]);if(Array.isArray(old)){old.forEach(o=>{if(o&&o.name)S.products.push({id:uid(),name:o.name,cat:o.category||'Lainnya',price:int(o.price||''),rating:null,sold:null,pros:o.benefits||'',cons:'',target:o.target||'',ctype:/%/.test(o.commission||'')?'pct':'rp',cval:int(o.commission||''),link:o.link||'',fav:false,at:Date.now()})});save()}store.set('ren2_migrated',true)}
+let editId=null,gType='cap_tt',gLabel='',tt,cView='saved';
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),2200)}
+function arm(b,fn){if(b.dataset.arm){fn();return}b.dataset.arm=1;const o=b.textContent;b.textContent='Yakin?';setTimeout(()=>{if(b.isConnected){delete b.dataset.arm;b.textContent=o}},3000)}
+function copy(t){if(!t){toast('Belum ada teks untuk disalin.');return}const ok=()=>toast('Tersalin ✓');const fb=()=>{const a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();let r=false;try{r=document.execCommand('copy')}catch(e){}a.remove();r?ok():toast('Gagal menyalin. Salin manual dari teks.')};if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(ok,fb);else fb()}
+function dl(t,n){if(!t){toast('Belum ada teks untuk diunduh.');return}const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'text/plain;charset=utf-8'}));a.download=(String(n||'konten').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'konten')+'.txt';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),500)}
+const find=id=>S.products.find(x=>x.id===id)||S.history.find(x=>x.id===id);
+const comm=p=>p.cval==null?null:p.ctype==='pct'?(p.price?p.price*p.cval/100:null):p.cval;
+// ---------- form ----------
+function rf(){const pct=$('#f-ctype').value==='pct';return{name:$('#f-name').value.trim(),cat:$('#f-cat').value,price:int($('#f-price').value),rating:dec($('#f-rating').value),sold:int($('#f-sold').value),pros:$('#f-pros').value.trim(),cons:$('#f-cons').value.trim(),target:$('#f-target').value.trim(),ctype:$('#f-ctype').value,cval:pct?dec($('#f-cval').value):int($('#f-cval').value),link:$('#f-link').value.trim()}}
+function fill(p,edit){editId=edit?p.id:null;$('#f-title').textContent=edit?'Edit produk':'Data produk';$('#b-save').textContent=edit?'Perbarui produk':'Simpan produk';
+ $('#f-name').value=p.name||'';$('#f-cat').value=p.cat||CATS[0];$('#f-price').value=p.price==null?'':p.price;$('#f-rating').value=p.rating==null?'':p.rating;$('#f-sold').value=p.sold==null?'':p.sold;$('#f-pros').value=p.pros||'';$('#f-cons').value=p.cons||'';$('#f-target').value=p.target||'';$('#f-ctype').value=p.ctype||'pct';$('#f-cval').value=p.cval==null?'':p.cval;$('#f-link').value=p.link||'';calc();$('#ares').className='empty';$('#ares').textContent='Tekan Analisis untuk melihat hasil.'}
+function chk(p){if(!p.name)return'Isi nama produk dulu.';if(p.rating!=null&&p.rating>5)return'Rating maksimal 5.';if(p.ctype==='pct'&&p.cval!=null&&p.cval>100)return'Komisi persen maksimal 100.';if(p.link&&!/^https?:\/\//i.test(p.link))return'Link harus diawali http:// atau https://';return''}
+function calc(){const p=rf(),c=comm(p),q=int($('#f-qty').value)||0,el=$('#calc');
+ if(c==null){el.textContent='Isi harga dan nilai komisi untuk melihat estimasi.';return}
+ el.innerHTML=`Komisi per penjualan: <b>${rp(c)}</b><br>Target ${q.toLocaleString('id-ID')} penjualan/bulan: <b>${rp(c*q)}</b><br><small>Estimasi kotor dari angka yang kamu isi. Batas komisi, potongan, dan pembatalan pesanan di Shopee tidak dihitung.</small>`}
+function analyze(p){const pro=[],con=[],note=[],c=comm(p);
+ if(p.rating==null)note.push('Rating belum diisi, jadi tidak dinilai.');else if(p.rating>=4.7)pro.push(`Rating ${p.rating} tergolong sangat tinggi (sesuai input).`);else if(p.rating>=4.5)pro.push(`Rating ${p.rating} tergolong baik.`);else if(p.rating>=4)note.push(`Rating ${p.rating} cukup. Baca ulasan bintang rendah sebelum promosi.`);else con.push(`Rating ${p.rating} di bawah 4. Risiko komplain pembeli lebih tinggi.`);
+ if(p.sold==null)note.push('Jumlah terjual belum diisi, jadi tidak dinilai.');else if(p.sold>=1000)pro.push(`Terjual ${p.sold.toLocaleString('id-ID')}: sudah ada bukti pembeli (sesuai input).`);else if(p.sold>=100)note.push(`Terjual ${p.sold.toLocaleString('id-ID')}: bukti pembeli sedang.`);else con.push(`Terjual ${p.sold.toLocaleString('id-ID')}: bukti penjualan masih sedikit.`);
+ if(p.price!=null){if(p.price<=50000)pro.push('Harga terjangkau, cocok untuk pembelian spontan.');else if(p.price>=500000)con.push('Harga tinggi. Keputusan beli biasanya lebih lama, butuh konten yang lebih meyakinkan.')}else note.push('Harga belum diisi.');
+ if(c==null)note.push('Komisi belum diisi.');else if(c<2000)con.push(`Komisi ${rp(c)} per penjualan tergolong kecil. Butuh volume besar.`);else if(c>=10000)pro.push(`Komisi ${rp(c)} per penjualan tergolong lumayan.`);else note.push(`Komisi ${rp(c)} per penjualan.`);
+ list(p.pros).forEach(x=>pro.push(x+' (dari input)'));list(p.cons).forEach(x=>con.push(x+' (dari input)'));
+ note.push('Bandingkan dengan 2–3 produk sejenis dan cek foto/ulasan asli di Shopee.');
+ const ul=a=>a.length?'<ul>'+a.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>':'<ul><li>Belum ada data.</li></ul>';
+ return `<div class="al"><div class="pro"><h4>✅ Keunggulan</h4>${ul(pro)}</div><div class="con"><h4>⚠️ Kekurangan / risiko</h4>${ul(con)}</div><div><h4>📌 Catatan</h4>${ul(note)}</div><p class="sub" style="margin-top:12px">Produk tidak bisa disebut laris hanya dari satu angka. Verifikasi semua data di Shopee.</p></div>`}
+// ---------- generator ----------
+const T={santai:{o:n=>[`Lagi butuh ${n}? Cek yang ini dulu 👀`,`Nemu ${n} yang menarik buat dicek 👇`],c:['Cek detail dan ulasannya dulu ya, siapa tahu cocok.','Kalau lagi butuh, langsung cek ya.']},
+ informatif:{o:n=>[`Ini yang perlu diketahui sebelum membeli ${n}.`,`Ulasan singkat: ${n}.`],c:['Baca spesifikasi dan ulasan pembeli sebelum checkout.','Detail lengkap ada di halaman produk.']},
+ ceria:{o:n=>[`Halo! ✨ Kenalan sama ${n}!`,`Yuk intip ${n}! 🎉`],c:['Yuk intip detailnya sekarang! 🛒','Cek dulu yuk, mana tahu cocok! 💛']},
+ soft:{o:n=>[`Tanpa buru-buru, ${n} ini layak dipertimbangkan.`,`Buat yang lagi membandingkan produk: ${n}.`],c:['Tidak perlu terburu-buru, cek pelan-pelan dulu.','Kalau merasa cocok, linknya ada di bawah.']},
+ tegas:{o:n=>[`${n}. Cek sekarang.`,`Butuh ${n}? Ini detailnya.`],c:['Cek detail dan harga terbaru.','Lihat produknya sekarang.']}};
+const CT={'Gadget & aksesoris':['#gadget','#aksesorishp'],'Fashion':['#fashion','#outfit'],'Rumah tangga':['#rumahtangga','#perabot'],'Kecantikan & perawatan':['#skincare','#perawatan'],'Olahraga & hobi':['#olahraga','#hobi'],'Makanan & minuman':['#makanan','#kuliner'],'Ibu & bayi':['#ibudanbayi','#perlengkapanbayi'],'Otomotif':['#otomotif','#aksesorismotor']};
+function tags(p,n){const w=p.name.toLowerCase().split(/[^a-z0-9]+/).filter(x=>x.length>2).slice(0,3).map(x=>'#'+x);
+ return [...new Set([...w,...(CT[p.cat]||['#rekomendasi']),'#shopeeaffiliate','#racunshopee','#rekomendasiproduk','#fyp','#belanjaonline','#shopeehaul','#affiliate','#reviewproduk'])].slice(0,n).join(' ')}
+function caption(p,t,ig){const n=p.name,pr=list(p.pros).slice(0,ig?5:3);
+ return[pick(t.o(n)),'',...pr.map(x=>'✅ '+x),...(p.price?['','Harga yang tercantum: '+rp(p.price)+' (cek harga terbaru di Shopee)']:[]),...(p.target?['Cocok untuk: '+p.target]:[]),'',pick(t.c),ig?'Link produk ada di bio/story.':'Cek keranjang kuning 🛒 jika tersedia.','',tags(p,ig?12:6),'','Konten affiliate.'].join('\n')}
+function hooks(p,t){const n=p.name,f=list(p.pros)[0];
+ const a=[pick(t.o(n)),`Sebelum beli ${n}, perhatikan dua hal ini.`,`Kenalan dulu sama ${n}.`,f?`Fitur ini bikin ${n} menarik: ${f}.`:null,p.price?`${n} di kisaran ${rp(p.price)}, apa saja yang didapat?`:null,`Jangan cuma lihat harga, cek detail ${n} juga.`,`Buat yang lagi membandingkan produk sejenis, simak ini.`,`3 hal yang perlu dicek sebelum checkout ${n}.`,`Ini detail ${n} yang bisa kamu pertimbangkan.`,`Apa ${n} cocok buat kamu? Lihat dulu.`].filter(Boolean);
+ return'HOOK VIDEO — '+n+'\n\n'+a.map((x,i)=>(i+1)+'. “'+x+'”').join('\n')+'\n\nPilih yang paling cocok dengan isi video. Jangan menjanjikan hasil yang belum terbukti.'}
+function script(p,t,d){const n=p.name,pr=list(p.pros),h=pick(t.o(n)),cta=pick(t.c)+' Link di '+'keranjang kuning/bio jika tersedia.',price=p.price?'Harga yang tercantum '+rp(p.price)+', cek lagi harga terbaru.':'Cek harga terbaru di halaman produk.',vis='Perlihatkan hanya fitur yang benar-benar ada dan sudah kamu coba.';
+ const J=(a,b)=>a.length?a.join(', '):b;
+ const sg={15:[['0–3','HOOK','Produk langsung terlihat di frame.',h],['3–11','PRODUK & FITUR','Close-up produk.',J(pr.slice(0,2),'Tunjukkan detail utamanya.')],['11–15','CTA','Tampilkan produk + teks layar.',cta]],
+ 30:[['0–3','HOOK','Produk/wajah langsung di frame.',h],['3–10','TAMPILKAN PRODUK','Putar produk, close-up 2–3 sudut.','Ini '+n+'.'+(pr[0]?' Salah satu poinnya: '+pr[0]+'.':'')],['10–22','DEMO / FITUR',vis,J(pr.slice(1,4),'Tunjukkan cara pakai.')+'. '+price],['22–30','CTA','Tampilkan produk + teks layar.',cta]],
+ 60:[['0–5','HOOK','Produk langsung terlihat.',h],['5–15','KEBUTUHAN','Gambarkan situasi umum yang relevan. Jangan mengarang testimoni.','Buat '+(p.target||'kamu')+' yang sedang cari '+n+', ini bisa jadi pertimbangan.'],['15–35','FITUR UTAMA',vis,J(pr.slice(0,4),'Jelaskan fitur utama yang kamu tahu.')],['35–47','CEK SEBELUM BELI','Tunjukkan halaman produk: rating, ulasan, variasi.',price+' Baca ulasan pembeli dulu.'],['47–55','COCOK UNTUK SIAPA','Tunjukkan situasi pemakaian.',p.target?'Cocok dipertimbangkan oleh '+p.target+'.':'Sesuaikan dengan kebutuhanmu.'],['55–60','CTA','Teks layar + produk.',cta]]}[d];
+ return`SCRIPT VIDEO ${d} DETIK — ${n}\nGaya: ${$('#g-tone').selectedOptions[0].text}\n\n`+sg.map(s=>`[${s[0]} dtk | ${s[1]}]\nVisual: ${s[2]}\nVoice-over: “${s[3]}”`).join('\n\n')+`\n\nTEKS LAYAR: ${n} | Cek detail & ulasan | Konten affiliate`}
+function gen(){const p=S.products.find(x=>x.id===$('#g-prod').value);if(!p){toast('Pilih produk dulu. Simpan produk di menu Riset.');return null}
+ const t=T[$('#g-tone').value],d=+$('#g-dur').value;let txt;
+ if(gType==='cap_tt'){gLabel=TYPES[0];txt=caption(p,t,false)}else if(gType==='cap_ig'){gLabel=TYPES[1];txt=caption(p,t,true)}else if(gType==='tag'){gLabel=TYPES[2];txt='HASHTAG — '+p.name+'\n\n'+tags(p,15)+'\n\nPilih yang relevan dengan isi konten.'}else if(gType==='hook'){gLabel=TYPES[3];txt=hooks(p,t)}else{gLabel='Script '+d+' detik';txt=script(p,t,d)}
+ return{p,txt}}
+function setOut(t){$('#out').value=t;$('#g-lab').textContent=gLabel.toUpperCase()}
+// ---------- render ----------
+function opts(el,arr,all){const v=el.value;el.innerHTML=(all?'<option value="">'+all+'</option>':'')+arr.map(c=>`<option>${esc(c)}</option>`).join('');if(v&&[...el.options].some(o=>o.value===v))el.value=v}
+function pitem(p,isP){const c=comm(p);return`<div class="item"><div class="ih"><b>${esc(p.name)}</b>${isP?`<button class="ic" data-a="fav" data-id="${p.id}">${p.fav?'★':'☆'}</button>`:''}</div><div class="meta"><span class="tag r">${esc(p.cat)}</span>${p.price!=null?`<span class="tag">${rp(p.price)}</span>`:''}${p.rating!=null?`<span class="tag">★ ${p.rating}</span>`:''}${p.sold!=null?`<span class="tag">${p.sold.toLocaleString('id-ID')} terjual</span>`:''}${c!=null?`<span class="tag">komisi ${rp(c)}</span>`:''}${!isP?`<span class="tag">${fd(p.at)}</span>`:''}</div><div class="acts">${isP?`<button class="btn sec" data-a="edit" data-id="${p.id}">Edit</button><button class="btn dk" data-a="use" data-id="${p.id}">✨ Konten</button>`:`<button class="btn sec" data-a="load" data-id="${p.id}">Muat ke form</button><button class="btn sec" data-a="delh" data-id="${p.id}">Hapus</button>`}${p.link?`<a class="btn sec" href="${esc(p.link)}" target="_blank" rel="noopener">Link ↗</a>`:''}${isP?`<button class="btn sec" data-a="delp" data-id="${p.id}">Hapus</button>`:''}</div></div>`}
+function R(){
+ const P=S.products,fav=P.filter(x=>x.fav);
+ $('#stats').innerHTML=[[P.length,'Produk tersimpan'],[fav.length,'Favorit'],[S.history.length,'Pernah dianalisis'],[S.contents.length,'Konten tersimpan']].map(s=>`<div class="stat"><b>${s[0]}</b><span>${s[1]}</span></div>`).join('');
+ const cnt={};S.contents.forEach(c=>cnt[c.type]=(cnt[c.type]||0)+1);const mx=Math.max(1,...Object.values(cnt));
+ $('#bars').innerHTML=Object.keys(cnt).length?Object.keys(cnt).map(k=>`<div class="bar"><span>${esc(k)}</span><i style="width:${cnt[k]/mx*55}%"></i><b>${cnt[k]}</b></div>`).join(''):'<div class="empty">Belum ada konten tersimpan.</div>';
+ const ac=[...P.map(x=>[x.at,'Produk disimpan: '+x.name]),...S.history.map(x=>[x.at,'Dianalisis: '+x.name]),...S.contents.map(x=>[x.at,x.type+' disimpan: '+x.product]),...S.gh.map(x=>[x.at,x.type+' dibuat ('+x.src+'): '+x.product])].sort((a,b)=>b[0]-a[0]).slice(0,8);
+ $('#act').innerHTML=ac.length?ac.map(a=>`<div class="act">${esc(a[1])}<small>${fd(a[0])}</small></div>`).join(''):'<div class="empty">Belum ada aktivitas.</div>';
+ $('#favs').innerHTML=fav.length?fav.map(x=>`<span class="tag r">★ ${esc(x.name)}</span>`).join(''):'<div class="empty">Tandai produk dengan ★ di menu Produk.</div>';
+ const g=$('#g-prod'),gv=g.value;g.innerHTML=P.length?P.map(x=>`<option value="${x.id}">${esc(x.name)}</option>`).join(''):'<option value="">(belum ada produk)</option>';if(gv&&P.some(x=>x.id===gv))g.value=gv;
+ const q=$('#pl-q').value.toLowerCase(),pc=$('#pl-cat').value,pf=$('#pl-fav').checked;
+ const L=P.filter(x=>(!q||x.name.toLowerCase().includes(q))&&(!pc||x.cat===pc)&&(!pf||x.fav));
+ $('#pl').innerHTML=L.length?L.map(x=>pitem(x,true)).join(''):'<div class="empty" style="margin-top:10px">Tidak ada produk. Tambahkan lewat menu Riset.</div>';
+ $('#hl').innerHTML=S.history.length?S.history.map(x=>pitem(x,false)).join(''):'<div class="empty" style="margin-top:10px">Belum ada riwayat analisis.</div>';
+ const ct=$('#cl-t').value,cq=$('#cl-q').value.toLowerCase(),H=cView==='hist';
+ $('#gh-bar').hidden=!H;document.querySelectorAll('.vt').forEach(t=>t.classList.toggle('on',t.dataset.v===cView));
+ const C=(H?S.gh:S.contents).filter(x=>(!ct||x.type===ct)&&(!cq||(x.text+x.product).toLowerCase().includes(cq)));
+ $('#cl').innerHTML=C.length?C.map(x=>`<div class="item"><details><summary><b>${esc(x.type)}</b> · ${esc(x.product)} · <span style="color:var(--mut)">${fd(x.at)}</span>${H?` <span class="tag r">${esc(x.src)}</span>`:''}</summary><pre>${esc(x.text)}</pre></details><div class="acts"><button class="btn sec" data-a="cc" data-id="${x.id}">Salin</button><button class="btn sec" data-a="cd" data-id="${x.id}">Unduh .txt</button>${H?`<button class="btn dk" data-a="gsave" data-id="${x.id}">Simpan</button><button class="btn sec" data-a="gload" data-id="${x.id}">Buka di editor</button>`:''}<button class="btn sec" data-a="${H?'gdel':'cdel'}" data-id="${x.id}">Hapus</button></div></div>`).join(''):`<div class="empty" style="margin-top:10px">${H?'Belum ada riwayat. Setiap konten yang dibuat di Generator tercatat otomatis.':'Belum ada konten tersimpan. Buat di Generator lalu tekan Simpan.'}</div>`;
+}
+function search(){const c=$('#s-cat').value,q=$('#s-q').value.trim().toLowerCase();
+ $('#s-shopee').href='https://shopee.co.id/search?keyword='+encodeURIComponent(((q||'')+' '+(c&&c!=='Produk campuran'?c:'')).trim()||'produk');
+ return[...S.products,...S.history].filter(x=>(!c||x.cat===c)&&(!q||x.name.toLowerCase().includes(q)))}
+function showSearch(){const r=search();$('#s-res').innerHTML=r.length?r.slice(0,15).map(x=>pitem(x,S.products.includes(x)).replace(/data-a="edit"/,'data-a="edit"')).join(''):'<div class="empty" style="margin-top:10px">Tidak ada hasil di data kamu. Coba cari di Shopee lalu isi data produk manual.</div>'}
+// ---------- aksi ----------
+const gc=id=>S.contents.find(x=>x.id===id)||S.gh.find(x=>x.id===id);
+function logGen(p,t,src){S.gh.unshift({id:uid(),type:gLabel,product:p.name,text:t,src:src,at:Date.now()});S.gh=S.gh.slice(0,100);save();R()}
+function epUrl(){return(S.cfg.endpoint||'').trim()||(/^https?:/.test(location.protocol)?'/api/generate':'')}
+const A={
+ fav:id=>{const p=S.products.find(x=>x.id===id);if(p){p.fav=!p.fav;save();R()}},
+ edit:id=>{const p=find(id);if(p){fill(p,true);go('riset')}},
+ load:id=>{const p=find(id);if(p){fill(p,false);go('riset');toast('Data dimuat ke form.')}},
+ use:id=>{$('#g-prod').value=id;go('gen')},
+ delp:(id,b)=>arm(b,()=>{S.products=S.products.filter(x=>x.id!==id);if(editId===id)editId=null;save();R();toast('Produk dihapus.')}),
+ delh:(id,b)=>arm(b,()=>{S.history=S.history.filter(x=>x.id!==id);save();R();showSearch()}),
+ cc:id=>{const c=gc(id);c&&copy(c.text)},
+ cd:id=>{const c=gc(id);c&&dl(c.text,c.type+' '+c.product)},
+ gsave:id=>{const c=S.gh.find(x=>x.id===id);if(c){S.contents.unshift({id:uid(),type:c.type,product:c.product,text:c.text,at:Date.now()});save();R();toast('Disimpan ke Tersimpan ✓')}},
+ gload:id=>{const c=S.gh.find(x=>x.id===id);if(c){gLabel=c.type;setOut(c.text);go('gen');toast('Dibuka di editor.')}},
+ gdel:(id,b)=>arm(b,()=>{S.gh=S.gh.filter(x=>x.id!==id);save();R()}),
+ cdel:(id,b)=>arm(b,()=>{S.contents=S.contents.filter(x=>x.id!==id);save();R()})};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b&&A[b.dataset.a])A[b.dataset.a](b.dataset.id,b)});
+function go(p){location.hash='#'+p;show()}
+function show(){let h=location.hash.slice(1);if(!NAV.some(n=>n[0]===h))h='dash';
+ document.querySelectorAll('.page').forEach(s=>s.classList.toggle('on',s.id==='p-'+h));
+ document.querySelectorAll('[data-nav]').forEach(a=>a.classList.toggle('on',a.dataset.nav===h));R();window.scrollTo(0,0)}
+// ---------- init ----------
+$('#nav').innerHTML=NAV.map(n=>`<a href="#${n[0]}" data-nav="${n[0]}">${n[1]} ${n[2]=== 'Konten AI'?'Generator AI':n[2]}</a>`).join('');
+$('#bnav').innerHTML=NAV.slice(0,5).map(n=>`<a href="#${n[0]}" data-nav="${n[0]}"><span>${n[1]}</span>${n[2]}</a>`).join('');
+[['gen','cap_tt','Caption TikTok'],['gen','cap_ig','Caption Instagram'],['gen','tag','Hashtag'],['gen','hook','Hook'],['gen','script','Script video']].forEach(x=>{const b=document.createElement('button');b.className='tab'+(x[1]===gType?' on':'');b.textContent=x[2];b.dataset.g=x[1];$('#g-tabs').appendChild(b)});
+$('#g-tabs').addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(!b)return;gType=b.dataset.g;document.querySelectorAll('#g-tabs .tab').forEach(t=>t.classList.toggle('on',t===b));$('#g-durw').hidden=gType!=='script'});
+opts($('#f-cat'),CATS);opts($('#s-cat'),CATS,'Semua kategori');opts($('#pl-cat'),CATS,'Semua kategori');opts($('#cl-t'),TYPES,'Semua jenis');
+$('#c-ep').value=S.cfg.endpoint||'';$('#c-tk').value=S.cfg.token||'';
+['f-price','f-rating','f-sold','f-cval','f-qty'].forEach(i=>$('#'+i).addEventListener('input',calc));$('#f-ctype').addEventListener('change',calc);
+document.querySelectorAll('.vt').forEach(b=>b.addEventListener('click',()=>{cView=b.dataset.v;R()}));
+$('#gh-clear').addEventListener('click',e=>arm(e.target,()=>{S.gh=[];save();R();toast('Riwayat dihapus.')}));
+$('#s-go').addEventListener('click',showSearch);$('#s-q').addEventListener('input',search);$('#s-cat').addEventListener('change',search);
+['pl-q','pl-cat','pl-fav','cl-t','cl-q'].forEach(i=>$('#'+i).addEventListener('input',R));
+$('#b-an').addEventListener('click',()=>{const p=rf(),e=chk(p);if(e){toast(e);return}
+ $('#ares').className='';$('#ares').innerHTML=analyze(p);calc();
+ S.history.unshift(Object.assign({},p,{id:uid(),at:Date.now()}));S.history=S.history.slice(0,50);save();R();toast('Analisis selesai & masuk riwayat.')});
+$('#b-save').addEventListener('click',()=>{const p=rf(),e=chk(p);if(e){toast(e);return}
+ if(editId){const o=S.products.find(x=>x.id===editId);if(o)Object.assign(o,p);else S.products.unshift(Object.assign({},p,{id:uid(),fav:false,at:Date.now()}))}else S.products.unshift(Object.assign({},p,{id:uid(),fav:false,at:Date.now()}));
+ const ed=!!editId;save();fill({},false);$('#f-qty').value=10;R();toast(ed?'Produk diperbarui ✓':'Produk disimpan ✓')});
+$('#b-reset').addEventListener('click',()=>{fill({},false)});
+$('#h-clear').addEventListener('click',e=>arm(e.target,()=>{S.history=[];save();R()}));
+$('#g-go').addEventListener('click',()=>{const r=gen();if(r){setOut(r.txt);logGen(r.p,r.txt,'Template')}});
+$('#g-copy').addEventListener('click',()=>copy($('#out').value));
+$('#g-dl').addEventListener('click',()=>dl($('#out').value,gLabel||'konten'));
+$('#g-save').addEventListener('click',()=>{const t=$('#out').value.trim(),p=S.products.find(x=>x.id===$('#g-prod').value);if(!t){toast('Buat konten dulu.');return}
+ S.contents.unshift({id:uid(),type:gLabel||'Konten',product:p?p.name:'-',text:t,at:Date.now()});save();R();toast('Disimpan ke menu Konten ✓')});
+$('#g-ai').addEventListener('click',async()=>{const p=S.products.find(x=>x.id===$('#g-prod').value);if(!p){toast('Pilih produk dulu. Simpan produk di menu Riset.');return}
+ const ep=epUrl();if(!ep){toast('Backend belum diatur. Jalankan server.js atau isi endpoint di Setelan.');return}
+ gLabel=gType==='script'?'Script '+$('#g-dur').value+' detik':({cap_tt:'Caption TikTok',cap_ig:'Caption Instagram',tag:'Hashtag',hook:'Hook Video'})[gType];
+ const b=$('#g-ai');b.disabled=true;b.textContent='Memproses…';
+ try{const h={'Content-Type':'application/json'};if(S.cfg.token)h['X-App-Token']=S.cfg.token;
+  const r=await fetch(ep,{method:'POST',headers:h,body:JSON.stringify({type:gType,duration:+$('#g-dur').value,tone:$('#g-tone').value,product:{name:p.name,category:p.cat,price:p.price,pros:p.pros,target:p.target}})});
+  const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||('HTTP '+r.status));
+  if(typeof j.text!=='string'||!j.text.trim())throw new Error('balasan kosong');
+  setOut(j.text);logGen(p,j.text,'AI');toast('Konten AI dibuat ✓')}catch(e){toast('AI gagal: '+e.message)}
+ b.disabled=false;b.textContent='Buat dengan AI'});
+$('#c-save').addEventListener('click',()=>{const v=$('#c-ep').value.trim();if(v&&!/^https?:\/\//i.test(v)){toast('URL harus diawali http:// atau https://');return}S.cfg.endpoint=v;S.cfg.token=$('#c-tk').value.trim();save();toast('Setelan disimpan ✓')});
+$('#c-test').addEventListener('click',async()=>{const ep=epUrl(),st=$('#c-st');if(!ep){st.textContent='Status: endpoint kosong dan aplikasi dibuka dari file. Isi URL endpoint lalu simpan.';return}
+ st.textContent='Menguji…';try{const r=await fetch(ep.replace(/\/generate$/,'/health'));const j=await r.json();st.textContent=j&&j.ok?(j.aiReady?'Status: backend terhubung, API key terdeteksi di server ✓ (model '+j.model+').':'Status: backend jalan, tetapi ANTHROPIC_API_KEY belum diisi di server.'):'Status: backend membalas dengan format tidak dikenal.'}catch(e){st.textContent='Status: tidak bisa menjangkau backend. Pastikan server.js berjalan dan URL benar.'}});
+$('#d-exp').addEventListener('click',()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({products:S.products,history:S.history,contents:S.contents},null,2)],{type:'application/json'}));a.download='ren-affiliate-backup.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),500)});
+$('#d-imp').addEventListener('click',()=>$('#d-file').click());
+$('#d-file').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const j=JSON.parse(r.result);if(!j||typeof j!=='object')throw 0;['products','history','contents'].forEach(k=>{if(Array.isArray(j[k]))S[k]=j[k]});save();R();toast('Data diimpor ✓')}catch(x){toast('File tidak valid.')}e.target.value=''};r.readAsText(f)});
+$('#d-clr').addEventListener('click',e=>arm(e.target,()=>{S.products=[];S.history=[];S.contents=[];save();R();toast('Semua data dihapus.')}));
+window.addEventListener('hashchange',show);
+fill({},false);search();show();
+})();
+</script>
+</body>
+</html>

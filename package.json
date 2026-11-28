@@ -1,0 +1,8 @@
+{
+  "name": "ren-affiliate-ai",
+  "version": "2.0.0",
+  "private": true,
+  "description": "REN Affiliate AI dengan backend proxy aman",
+  "scripts": { "start": "node server.js" },
+  "engines": { "node": ">=18" }
+}
